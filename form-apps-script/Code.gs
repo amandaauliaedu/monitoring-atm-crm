@@ -6,19 +6,19 @@
  *                                   Mesin | Jenis Uker | Vendor | Status | Keterangan Problem |
  *                                   Detail Kendala Lainnya | Foto Mesin
  *   Kolom O:P diisi saat Tindak Lanjut (TL): O = Waktu TL (yyyy-MM-dd HH:mm, WIB), P = Foto TL (link Drive)
+ * Sheet User (A:B):                 Username | Password   (dipakai login website dashboard)
  */
 
 const CONFIG = {
   TIMEZONE: 'Asia/Jakarta',
   DATABASE_SHEET: 'Database_Monitoring',
   RESPONSE_SHEET: 'Jawaban_Monitoring',
+  USER_SHEET: 'User',          // kolom A = Username, kolom B = Password (baris 1 = judul)
+  MIN_PASSWORD: 4,             // panjang minimal password baru
   PHOTO_FOLDER: 'Foto_Monitoring_ATM_CRM',
   MAX_FILE_SIZE: 5 * 1024 * 1024,
   // false = foto hanya bisa dibuka akun yang punya akses ke folder Drive.
   // true  = siapa pun yang memegang link bisa melihat foto (cek kebijakan organisasi dulu).
-  // true = form monitoring wajib menyertakan Foto Mesin
-  PHOTO_REQUIRED: true,
-
   SHARE_PHOTO_WITH_LINK: false,
 
   // Tindak Lanjut (TL): hasilnya ditulis ke kolom O (Waktu TL) dan P (Foto TL) sheet Jawaban_Monitoring
@@ -53,9 +53,9 @@ const PROBLEMS = [
 /* ------------------------------------------------------------------ */
 
 function doGet(e) {
-  // Tes cepat: buka <URL /exec>?ping=1 . Jika muncul JSON, deployment ini sudah memakai Code.gs yang memiliki doPost (TL).
+  // Tes cepat: buka <URL /exec>?ping=1 . Jika muncul JSON dengan "login": true, deployment ini sudah memakai Code.gs terbaru.
   if (e && e.parameter && e.parameter.ping) {
-    return jsonOut_({ success: true, message: 'Web app aktif dan mendukung TL (doPost).' });
+    return jsonOut_({ success: true, login: true, message: 'Web app aktif dan mendukung TL (doPost) serta login.' });
   }
   return HtmlService.createHtmlOutputFromFile('Form')
     .setTitle('Monitoring ATM & CRM Onsite RO Surabaya')
@@ -65,7 +65,7 @@ function doGet(e) {
 
 /**
  * API tulis untuk website dashboard (JSON, POST).
- * Body: { action: 'followUp', ... }. Website memanggil tanpa header khusus agar tidak memicu preflight CORS.
+ * Body: { action: 'followUp' | 'login' | 'changePassword', ... }. Website memanggil tanpa header khusus agar tidak memicu preflight CORS.
  * Deploy Web app dengan akses "Siapa saja" agar bisa dipanggil dari website.
  */
 function doPost(e) {
@@ -76,6 +76,8 @@ function doPost(e) {
     return jsonOut_({ success: false, message: 'Permintaan tidak valid.' });
   }
   if (body.action === 'followUp') return jsonOut_(saveFollowUp(body));
+  if (body.action === 'login') return jsonOut_(loginUser(body));
+  if (body.action === 'changePassword') return jsonOut_(changeUserPassword(body));
   return jsonOut_({ success: false, message: 'Aksi tidak dikenal.' });
 }
 
@@ -201,11 +203,25 @@ function validate_(f, db) {
   if (nama.length < 2) throw new Error('Nama Petugas wajib diisi.');
 
   const branch = clean_(f.branch, 100);
-  const lokasi = clean_(f.lokasi, 100);
+  const lokasi = clean_(f.lokasiManual && f.lokasiManualValue ? f.lokasiManualValue : f.lokasi, 100);
   const locRows = db.filter(function (r) { return r.branch === branch && r.lokasi === lokasi; });
-  if (!branch || !lokasi) throw new Error('Branch Office dan Lokasi wajib dipilih.');
-  if (!locRows.length) throw new Error('Lokasi tidak sesuai dengan Branch Office yang dipilih.');
-  const jenis = locRows[0].jenis;
+  const branchRows = db.filter(function (r) { return r.branch === branch; });
+  if (!branch || !lokasi) throw new Error('Branch Office dan Lokasi wajib diisi.');
+
+  let jenis = '';
+  let lokasiBaru = false;
+  if (locRows.length) {
+    jenis = locRows[0].jenis;
+  } else if (String(f.lokasiManual) === 'true' || f.lokasiManual === true) {
+    if (!branchRows.length) throw new Error('Branch Office belum terdaftar di database. Pilih Branch Office yang tersedia.');
+    jenis = clean_(f.jenisManual, 100) || branchRows[0].jenis;
+    lokasiBaru = true;
+  } else {
+    throw new Error('Lokasi tidak sesuai dengan Branch Office yang dipilih. Aktifkan pilihan lokasi manual untuk menambahkan lokasi.');
+  }
+
+  // Foto Mesin wajib diunggah
+  if (!f.fileObj || !f.fileObj.data) throw new Error('Foto Mesin wajib diunggah sebelum menyimpan data.');
 
   // TID & mesin
   let tid = clean_(f.tid, 30);
@@ -257,11 +273,10 @@ function validate_(f, db) {
     }
   }
 
-  if (CONFIG.PHOTO_REQUIRED && !(f.fileObj && f.fileObj.data)) throw new Error('Foto Mesin wajib diunggah.');
-
   return {
     tanggal: tanggal, jam: jam, nama: nama, branch: branch, lokasi: lokasi, tid: tid, mesin: mesin,
-    jenis: jenis, vendor: vendor, status: status, problemsText: problemsText, detail: detail, newTid: newTid
+    jenis: jenis, vendor: vendor, status: status, problemsText: problemsText, detail: detail,
+    newTid: newTid, lokasiBaru: lokasiBaru
   };
 }
 
@@ -311,13 +326,18 @@ function saveData(formData) {
     const d = validate_(formData, db);
     const responseSheet = getResponseSheet_();
 
-    // Foto diproses lebih dulu: jika foto ditolak, tidak ada data (termasuk TID baru) yang tersimpan.
-    const fotoUrl = uploadPhoto_(formData.fileObj, d);
-
-    // TID baru langsung dicatat ke Database_Monitoring agar muncul di pilihan berikutnya.
-    if (d.newTid) {
-      writeRow_(getDatabaseSheet_(), [d.tid, d.mesin, d.branch, d.lokasi, d.jenis], '@');
+    // TID baru atau lokasi manual dicatat ke Database_Monitoring agar muncul di pilihan berikutnya.
+    if (d.newTid || d.lokasiBaru) {
+      const dbSheet = getDatabaseSheet_();
+      const alreadyExists = readDatabase_().some(function (r) {
+        return r.tid === d.tid && r.branch === d.branch && r.lokasi === d.lokasi;
+      });
+      if (!alreadyExists) {
+        writeRow_(dbSheet, [d.tid, d.mesin, d.branch, d.lokasi, d.jenis], '@');
+      }
     }
+
+    const fotoUrl = uploadPhoto_(formData.fileObj, d);
 
     writeRow_(responseSheet, [
       new Date(), d.tanggal, d.jam, d.nama, d.branch, d.lokasi, d.tid, d.mesin, d.jenis,
@@ -326,7 +346,8 @@ function saveData(formData) {
 
     return {
       success: true,
-      message: 'Data monitoring berhasil disimpan.' + (d.newTid ? ' TID ' + d.tid + ' ditambahkan ke Database_Monitoring.' : '')
+      message: 'Data monitoring berhasil disimpan.' +
+        ((d.newTid || d.lokasiBaru) ? ' TID/lokasi baru ditambahkan ke Database_Monitoring.' : '')
     };
   } catch (error) {
     return { success: false, message: error.message || String(error) };
@@ -417,6 +438,68 @@ function saveFollowUp(f) {
   }
 }
 
+/* ------------------------------------------------------------------ */
+/* Login & ganti password (sheet "User": Username | Password)         */
+/* ------------------------------------------------------------------ */
+
+function getUserSheet_() {
+  const sheet = getSpreadsheet_().getSheetByName(CONFIG.USER_SHEET);
+  if (!sheet) throw new Error('Sheet "' + CONFIG.USER_SHEET + '" tidak ditemukan. Buat tab bernama "' + CONFIG.USER_SHEET + '" dengan kolom Username | Password.');
+  return sheet;
+}
+
+/** Username tidak peka huruf besar/kecil; password peka huruf. Mengembalikan { row, username, password } atau null. */
+function findUser_(sheet, username) {
+  const key = String(username === undefined || username === null ? '' : username).trim().toLowerCase();
+  if (!key) return null;
+  const last = sheet.getLastRow();
+  if (last < 2) return null;
+  const rows = sheet.getRange(2, 1, last - 1, 2).getDisplayValues();
+  for (let i = 0; i < rows.length; i++) {
+    if (String(rows[i][0]).trim().toLowerCase() === key) {
+      return { row: i + 2, username: String(rows[i][0]).trim(), password: String(rows[i][1]) };
+    }
+  }
+  return null;
+}
+
+function loginUser(f) {
+  try {
+    const u = findUser_(getUserSheet_(), f && f.username);
+    if (!u || u.password !== String((f && f.password) || '')) {
+      Utilities.sleep(700); // memperlambat tebak-tebakan password
+      return { success: false, message: 'Username atau password salah.' };
+    }
+    return { success: true, data: { username: u.username } };
+  } catch (error) {
+    return { success: false, message: error.message || String(error) };
+  }
+}
+
+function changeUserPassword(f) {
+  const lock = LockService.getScriptLock();
+  try {
+    lock.waitLock(30000);
+    const sheet = getUserSheet_();
+    const u = findUser_(sheet, f && f.username);
+    if (!u || u.password !== String((f && f.oldPassword) || '')) {
+      Utilities.sleep(700);
+      return { success: false, message: 'Password lama salah.' };
+    }
+    const next = String((f && f.newPassword) || '');
+    if (next.length < CONFIG.MIN_PASSWORD) return { success: false, message: 'Password baru minimal ' + CONFIG.MIN_PASSWORD + ' karakter.' };
+    if (next === u.password) return { success: false, message: 'Password baru harus berbeda dari password lama.' };
+    const cell = sheet.getRange(u.row, 2);
+    cell.setNumberFormat('@'); // simpan sebagai teks agar "0123" tidak menjadi angka
+    cell.setValue(next);
+    return { success: true, message: 'Password berhasil diganti.', data: { username: u.username } };
+  } catch (error) {
+    return { success: false, message: error.message || String(error) };
+  } finally {
+    try { lock.releaseLock(); } catch (e) { /* lock tidak dipegang */ }
+  }
+}
+
 /** Jalankan manual dari editor untuk memeriksa koneksi dan struktur sheet. */
 function testConnection() {
   try {
@@ -428,7 +511,8 @@ function testConnection() {
       timezone: getSpreadsheet_().getSpreadsheetTimeZone(),
       jumlahTID: rows.length,
       jumlahBranch: new Set(rows.map(function (r) { return r.branch; })).size,
-      baris_jawaban: Math.max(0, sheet.getLastRow() - 1)
+      baris_jawaban: Math.max(0, sheet.getLastRow() - 1),
+      jumlahUser: Math.max(0, getUserSheet_().getLastRow() - 1)
     };
   } catch (error) {
     return { success: false, message: error.message || String(error) };

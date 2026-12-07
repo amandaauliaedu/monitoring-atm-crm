@@ -2,13 +2,16 @@ import { Routes, Route, useLocation } from 'react-router-dom';
 import { AnimatePresence } from 'framer-motion';
 import Navbar from './components/Navbar.jsx';
 import Home from './pages/Home.jsx';
+import Login from './pages/Login.jsx';
 import LiveResponse from './pages/LiveResponse.jsx';
 import MonitoringDashboard from './pages/MonitoringDashboard.jsx';
 import DataAnalyst from './pages/DataAnalyst.jsx';
 import { useSheetData } from './hooks/useSheetData.js';
 import { exportLiveResponses } from './services/exportService.js';
+import { AuthProvider, useAuth } from './context/AuthContext.jsx';
 
-export default function App() {
+// Data hanya diambil setelah login (komponen ini baru dirender saat user ada).
+function Dashboard() {
   const data = useSheetData();
   const loc = useLocation();
   const live = { data: data.responses, master: data.master, loading: data.loading, error: data.error, refresh: data.refresh, skipped: data.skipped, rowsRead: data.rowsRead };
@@ -25,7 +28,9 @@ export default function App() {
           <Route path="*" element={<Home data={data} onDownload={download} />} />
         </Routes>
       </AnimatePresence>
-      <footer className="mx-auto max-w-6xl px-4 pb-6 pt-2 text-center text-xs text-mute">© 2026 Amanda Aulia | PT. Bank Rakyat Indonesia (Persero) Tbk</footer>
     </>
   );
 }
+
+function Gate() { const { user } = useAuth(); return user ? <Dashboard /> : <Login />; }
+export default function App() { return <AuthProvider><Gate /></AuthProvider>; }

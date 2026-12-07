@@ -14,8 +14,9 @@
     .hero { background:linear-gradient(135deg,#004481,#0874c9); color:#fff; padding:32px 20px 64px; }
     .hero-inner { max-width:850px; margin:0 auto; }
     .brand { display:flex; align-items:center; gap:10px; margin-bottom:24px; }
-    .brand-mark { width:42px; height:42px; display:flex; align-items:center; justify-content:center; background:#fff; color:var(--primary); border-radius:10px; font-size:19px; font-weight:800; letter-spacing:-1px; }
-    .brand-text { font-size:12px; font-weight:700; letter-spacing:1.1px; }
+    .brand-mark { width:54px; height:72px; display:flex; align-items:center; justify-content:center; background:#fff; border-radius:10px; padding:4px; overflow:hidden; flex-shrink:0; }
+    .brand-mark img { width:100%; height:100%; object-fit:contain; display:block; }
+    .manual-location { margin-top:12px; }
     .hero h1 { margin:0 0 10px; font-size:clamp(24px,4vw,34px); line-height:1.25; }
     .hero p { margin:0; max-width:650px; color:#e2efff; line-height:1.7; }
     .page { width:min(850px,calc(100% - 32px)); margin:-36px auto 40px; position:relative; }
@@ -75,9 +76,9 @@
 <body>
   <div class="topbar"></div>
   <header class="hero"><div class="hero-inner">
-    <div class="brand"><div class="brand-mark">BRI</div><div class="brand-text">OPERATION, SERVICE &amp; E-CHANNEL</div></div>
+    <div class="brand"><div class="brand-mark"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgNjAwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9Ik1vbml0b3JpbmcgQVRNICZhbXA7IENSTSI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImhkIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjOUJFM0ZGIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMUFBM0ZGIi8+PC9saW5lYXJHcmFkaWVudD4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iYmQiIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNGRkZGRkYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNEOUUyRkEiLz48L2xpbmVhckdyYWRpZW50PgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJzYyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI0ZGRjZBOCIvPjxzdG9wIG9mZnNldD0iMC41IiBzdG9wLWNvbG9yPSIjRkZEODNBIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjRkZBNTAwIi8+PC9saW5lYXJHcmFkaWVudD4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0ia3AiIHgxPSIwIiB5MT0iMCIgeDI9IjAiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiM3REQzRkYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMxRTlCRkYiLz48L2xpbmVhckdyYWRpZW50PgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJzbCIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzZDQzNFRSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzNBOUJENiIvPjwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxnIHN0cm9rZT0iIzBCMUY0RiIgc3Ryb2tlLXdpZHRoPSI1IiBzdHJva2UtbGluZWpvaW49InJvdW5kIj4KICAgIDxwYXRoIGQ9Ik0yMiA3MGEzOCAzOCAwIDAgMSAzOC0zOGgyNTBhMTQgMTQgMCAwIDEgMTQgMTBsNCA2aDIyYTM4IDM4IDAgMCAxIDM4IDM4djcwYTM4IDM4IDAgMCAxLTM4IDM4SDYwYTM4IDM4IDAgMCAxLTM4LTM4eiIgZmlsbD0idXJsKCNoZCkiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAgNikiLz4KICAgIDxyZWN0IHg9IjI0IiB5PSIxNjIiIHdpZHRoPSIzNTIiIGhlaWdodD0iMjg4IiByeD0iMjYiIGZpbGw9InVybCgjYmQpIi8+CiAgICA8cmVjdCB4PSI4MCIgeT0iMTc4IiB3aWR0aD0iMjQwIiBoZWlnaHQ9IjI1NiIgcng9IjI4IiBmaWxsPSIjMTIyMzRCIi8+CiAgICA8cmVjdCB4PSI5NiIgeT0iMTk0IiB3aWR0aD0iMjA4IiBoZWlnaHQ9IjEyNCIgcng9IjEyIiBmaWxsPSIjNEM5QkREIiBzdHJva2U9IiM3RkM0RjUiIHN0cm9rZS13aWR0aD0iMyIvPgogICAgPHJlY3QgeD0iMTE2IiB5PSIyMDgiIHdpZHRoPSIxNjgiIGhlaWdodD0iOTQiIHJ4PSIxMiIgZmlsbD0iIzBCMTczMyIvPgogICAgPHJlY3QgeD0iMTI2IiB5PSIyMTciIHdpZHRoPSIxNDgiIGhlaWdodD0iNzYiIHJ4PSI1IiBmaWxsPSJ1cmwoI3NjKSIgc3Ryb2tlPSJub25lIi8+CiAgICA8cmVjdCB4PSI5NiIgeT0iMzI4IiB3aWR0aD0iMjA4IiBoZWlnaHQ9IjkyIiByeD0iMTAiIGZpbGw9InVybCgja3ApIiBzdHJva2U9Im5vbmUiLz4KICAgIDxyZWN0IHg9IjIyIiB5PSI0NTYiIHdpZHRoPSIzNTYiIGhlaWdodD0iMTA4IiByeD0iMjYiIGZpbGw9InVybCgjc2wpIi8+CiAgICA8cmVjdCB4PSI0NiIgeT0iNDg4IiB3aWR0aD0iMzA4IiBoZWlnaHQ9IjUwIiByeD0iMTYiIGZpbGw9IiMxMjIzNEIiLz4KICAgIDxyZWN0IHg9IjU4IiB5PSI1MDAiIHdpZHRoPSIyODQiIGhlaWdodD0iMjYiIHJ4PSIyIiBmaWxsPSIjRjFGNUZGIiBzdHJva2U9Im5vbmUiLz4KICA8L2c+CiAgPGcgZmlsbD0iIzBCMUY0RiI+CiAgICA8Y2lyY2xlIGN4PSI0OCIgY3k9IjIzNiIgcj0iMTEiLz48Y2lyY2xlIGN4PSI0OCIgY3k9IjI2MiIgcj0iMTEiLz48Y2lyY2xlIGN4PSI0OCIgY3k9IjI4OCIgcj0iMTEiLz48Y2lyY2xlIGN4PSI0OCIgY3k9IjMxNCIgcj0iMTEiLz4KICAgIDxjaXJjbGUgY3g9IjM1MiIgY3k9IjIzNiIgcj0iMTEiLz48Y2lyY2xlIGN4PSIzNTIiIGN5PSIyNjIiIHI9IjExIi8+PGNpcmNsZSBjeD0iMzUyIiBjeT0iMjg4IiByPSIxMSIvPjxjaXJjbGUgY3g9IjM1MiIgY3k9IjMxNCIgcj0iMTEiLz4KICAgIDxyZWN0IHg9IjExMiIgeT0iMzQyIiB3aWR0aD0iMzQiIGhlaWdodD0iMjIiIHJ4PSIxMSIvPjxyZWN0IHg9IjE1NCIgeT0iMzQyIiB3aWR0aD0iMzQiIGhlaWdodD0iMjIiIHJ4PSIxMSIvPjxyZWN0IHg9IjE5NiIgeT0iMzQyIiB3aWR0aD0iMzQiIGhlaWdodD0iMjIiIHJ4PSIxMSIvPjxyZWN0IHg9IjIzOCIgeT0iMzQyIiB3aWR0aD0iNTAiIGhlaWdodD0iMjIiIHJ4PSIxMSIvPgogICAgPHJlY3QgeD0iMTEyIiB5PSIzODIiIHdpZHRoPSIzNCIgaGVpZ2h0PSIyMiIgcng9IjExIi8+PHJlY3QgeD0iMTU0IiB5PSIzODIiIHdpZHRoPSIzNCIgaGVpZ2h0PSIyMiIgcng9IjExIi8+PHJlY3QgeD0iMTk2IiB5PSIzODIiIHdpZHRoPSIzNCIgaGVpZ2h0PSIyMiIgcng9IjExIi8+PHJlY3QgeD0iMjM4IiB5PSIzODIiIHdpZHRoPSI1MCIgaGVpZ2h0PSIyMiIgcng9IjExIi8+CiAgICA8dGV4dCB4PSIyMDAiIHk9IjEyNCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IkFyaWFsIEJsYWNrLCBBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC13ZWlnaHQ9IjkwMCIgZm9udC1zaXplPSI4MiIgbGV0dGVyLXNwYWNpbmc9Ii0yIj5BVE08L3RleHQ+CiAgPC9nPgo8L3N2Zz4K" alt="Logo Monitoring ATM &amp; CRM"></div></div>
     <h1>Monitoring ATM &amp; CRM Onsite</h1>
-    <p>Regional Office Surabaya — Formulir pencatatan hasil monitoring dan kendala mesin ATM/CRM untuk mendukung pemantauan operasional serta tindak lanjut perbaikan.</p>
+    <p>Regional 12 Office Surabaya — Formulir pencatatan hasil monitoring dan kendala mesin ATM/CRM untuk mendukung pemantauan operasional serta tindak lanjut perbaikan.</p>
   </div></header>
 
   <main class="page">
@@ -107,7 +108,17 @@
             <div class="field"><label for="branch">Branch Office <span class="required">*</span></label>
               <select id="branch" disabled><option value="">Memuat Branch Office...</option></select></div>
             <div class="field"><label for="lokasi">Lokasi <span class="required">*</span></label>
-              <select id="lokasi" disabled><option value="">Pilih Branch Office terlebih dahulu</option></select></div>
+              <select id="lokasi" disabled><option value="">Pilih Branch Office terlebih dahulu</option></select>
+              <div class="helper">Jika lokasi belum tersedia, pilih opsi tambah lokasi manual.</div></div>
+            <div class="field full manual-location" id="manualLokasiField" hidden>
+              <label for="manualLokasi">Nama Lokasi Baru <span class="required">*</span></label>
+              <input id="manualLokasi" type="text" maxlength="100" placeholder="Masukkan nama lokasi sesuai kondisi lapangan">
+              <div class="helper">Lokasi baru akan dicatat ke database saat monitoring berhasil disimpan.</div>
+            </div>
+            <div class="field full" id="jenisManualField" hidden>
+              <label for="jenisManual">Jenis Uker <span class="required">*</span></label>
+              <input id="jenisManual" type="text" maxlength="100" placeholder="Masukkan jenis unit kerja">
+            </div>
             <div class="field"><label for="tid">TID <span class="required">*</span></label>
               <select id="tid" disabled><option value="">Pilih Lokasi terlebih dahulu</option></select>
               <div class="helper">Tidak ada di daftar? Pilih opsi "TID tidak ada di daftar" lalu isi manual. TID baru otomatis tercatat di database.</div></div>
@@ -154,7 +165,7 @@
           <div class="field stack">
             <label for="foto">Foto Mesin <span class="required">*</span></label>
             <input id="foto" type="file" accept="image/*">
-            <div class="helper">Wajib diisi. Format gambar (JPG, PNG, dll). Ukuran maksimal 5 MB.</div>
+            <div class="helper">Wajib diunggah. Format gambar (JPG, PNG, dll). Ukuran maksimal 5 MB.</div>
             <img id="photoPreview" class="photo-preview" alt="Pratinjau foto mesin">
           </div>
         </section>
@@ -165,12 +176,13 @@
         </div>
       </form>
     </div>
-    <div class="footer">Monitoring ATM &amp; CRM Onsite · Operation, Service &amp; E-Channel<br>Regional Office Surabaya</div>
+    <div class="footer">Monitoring ATM &amp; CRM Onsite<br>Regional Office Surabaya</div>
   </main>
 
   <script>
     var MAX_PHOTO = 5 * 1024 * 1024;
     var MANUAL = '__MANUAL__';
+    var MANUAL_LOCATION = '__MANUAL_LOCATION__';
     var OTHER = 'Lainnya';
     var DB = [];
     var isSaving = false;
@@ -237,19 +249,29 @@
     function onBranch() {
       var b = branch.value;
       var locs = uniq(DB.filter(function (r) { return r.branch === b; }).map(function (r) { return r.lokasi; })).sort(byText);
-      fillSelect(lokasi, b ? 'Pilih Lokasi' : 'Pilih Branch Office terlebih dahulu', locs.map(function (l) { return { value: l, label: l }; }));
+      var locationOptions = locs.map(function (l) { return { value: l, label: l }; });
+      if (b) locationOptions.push({ value: MANUAL_LOCATION, label: '+ Lokasi tidak ada di daftar (tambah manual)' });
+      fillSelect(lokasi, b ? 'Pilih Lokasi' : 'Pilih Branch Office terlebih dahulu', locationOptions);
       lokasi.disabled = !b;
       onLokasi();
     }
     function locRows() { return DB.filter(function (r) { return r.branch === branch.value && r.lokasi === lokasi.value; }); }
     function onLokasi() {
-      var rows = lokasi.value ? locRows() : [];
+      var isManualLocation = lokasi.value === MANUAL_LOCATION;
+      $('manualLokasiField').hidden = !isManualLocation;
+      $('jenisManualField').hidden = !isManualLocation;
+      if (!isManualLocation) {
+        $('manualLokasi').value = '';
+        $('jenisManual').value = '';
+      }
+      var rows = (lokasi.value && !isManualLocation) ? locRows() : [];
       jenisUker.value = rows.length ? rows[0].jenis : '';
       var items = rows.slice().sort(function (a, b) { return byText(a.tipe, b.tipe) || byText(a.tid, b.tid); })
         .map(function (r) { return { value: r.tid, label: r.tid + ' — ' + r.tipe }; });
       if (lokasi.value) items.push({ value: MANUAL, label: '+ TID tidak ada di daftar (input manual)' });
       fillSelect(tid, lokasi.value ? 'Pilih TID' : 'Pilih Lokasi terlebih dahulu', items);
       tid.disabled = !lokasi.value;
+      if (isManualLocation) tid.value = MANUAL;
       onTid();
     }
     function setMesin(options, value, locked, placeholder, helper) {
@@ -318,6 +340,10 @@
       if (!$('namaPetugas').value.trim()) throw new Error('Nama Petugas wajib diisi.');
       if (!branch.value) throw new Error('Silakan pilih Branch Office.');
       if (!lokasi.value) throw new Error('Silakan pilih Lokasi.');
+      if (lokasi.value === MANUAL_LOCATION) {
+        if (!$('manualLokasi').value.trim()) throw new Error('Nama Lokasi Baru wajib diisi.');
+        if (!$('jenisManual').value.trim()) throw new Error('Jenis Uker wajib diisi untuk lokasi baru.');
+      }
       if (!tid.value) throw new Error('Silakan pilih TID.');
       if (tid.value === MANUAL) {
         if (!/^[A-Za-z0-9]{3,20}$/.test($('manualTid').value.trim())) throw new Error('TID baru wajib diisi (3-20 huruf/angka).');
@@ -341,7 +367,11 @@
       var isNew = tid.value === MANUAL;
       return {
         tanggal: $('tanggal').value, jam: $('jam').value, namaPetugas: $('namaPetugas').value.trim(),
-        branch: branch.value, lokasi: lokasi.value,
+        branch: branch.value,
+        lokasi: lokasi.value === MANUAL_LOCATION ? $('manualLokasi').value.trim() : lokasi.value,
+        lokasiManual: lokasi.value === MANUAL_LOCATION,
+        lokasiManualValue: lokasi.value === MANUAL_LOCATION ? $('manualLokasi').value.trim() : '',
+        jenisManual: lokasi.value === MANUAL_LOCATION ? $('jenisManual').value.trim() : '',
         tidBaru: isNew, tid: isNew ? $('manualTid').value.trim() : tid.value,
         mesin: finalMesin(), vendor: vendor.value, status: currentStatus(),
         problems: currentStatus() === 'Problem' ? checkedProblems() : [],

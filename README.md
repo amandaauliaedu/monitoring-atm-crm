@@ -1,4 +1,4 @@
-# Monitoring ATM & CRM Onsite — BRI Region 12 Surabaya
+# Monitoring ATM & CRM
 
 Halaman: Home, Live Response, Monitoring Dashboard, Data Analyst. Data dari Google Sheets (tab `Database` dan `Jawaban_Monitoring`).
 
@@ -8,6 +8,10 @@ npm install
 npm run dev     # tanpa .env pun bisa jalan
 npm test
 ```
+
+## Login
+Semua halaman dilindungi login. Akun disimpan di sheet **`User`** (kolom A = Username, kolom B = Password, baris 1 = judul). Login dan ganti password diverifikasi di Apps Script (`form-apps-script/Code.gs`: `loginUser`, `changeUserPassword`) lewat `VITE_WRITE_API_URL`, jadi daftar password tidak dikirim ke browser. Username tidak peka huruf besar/kecil, password peka. Menu **Ganti Password** dan **Keluar** ada di pojok kanan atas.
+**Wajib:** tempel `form-apps-script/Code.gs` **dan** `Form.html` terbaru ke proyek Apps Script, lalu **Deploy > Manage deployments > Edit > New version**. Cek: buka `<URL>/exec?ping=1`; harus muncul `"login":true`.
 
 ## Mode data
 **Mode 1 (default, tanpa backend):** browser membaca sheet lewat endpoint Google Visualization (CSV). Syarat: spreadsheet dibagikan "Siapa saja yang memiliki link: Viewer". Jika tidak publik, muncul pesan error yang menjelaskannya. Mode ini belum diuji terhadap spreadsheet Anda dari lingkungan pembuat (tanpa akses jaringan ke Google).

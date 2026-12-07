@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { ClipboardList, Building2, AlertTriangle, ShieldAlert, Download, ArrowUpRight, Copyright } from 'lucide-react';
+import { ClipboardList, Building2, AlertTriangle, ShieldAlert, Download, ArrowUpRight } from 'lucide-react';
 import Logo from '../components/Logo.jsx';
 import { Kpi, ErrorBox } from '../components/ui.jsx';
 import { machineKey, STATUS } from '../utils/monitoringUtils.js';
@@ -14,16 +14,14 @@ export default function Home({ data, onDownload }) {
     <motion.main initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.2 }} className="mx-auto max-w-6xl px-4">
       <section className="grid min-h-[62vh] items-center gap-8 py-10 md:grid-cols-2">
         <div>
-          <p className="flex items-center gap-2 font-mono text-[11px] font-bold uppercase tracking-[0.25em] text-primary"><Copyright size={12} />Operation, Service, and E-Channel (OSE)</p>
-          <h1 className="mt-5 text-5xl font-bold leading-[1.05] tracking-tight text-navy sm:text-6xl">BRI REGION 12<br /><span className="inline-block border-b-2 border-primary pb-2 text-primary">SURABAYA</span></h1>
-          <p className="mt-5 max-w-md text-mute">Monitoring Kondisi Mesin ATM &amp; CRM Onsite Tiap Branch Office dan Unit Kerja selama 24 jam.</p>
-          <div className="mt-6 flex flex-wrap gap-2">
+          <h1 className="text-5xl font-bold leading-[1.05] tracking-tight text-navy sm:text-6xl">Monitoring <span className="inline-block border-b-2 border-primary pb-2 text-primary">ATM &amp; CRM</span></h1>
+          <div className="mt-8 flex flex-wrap gap-2">
             <Link to="/live-response" className="flex items-center gap-2 rounded-lg bg-primary px-4 py-2.5 text-sm font-semibold text-white shadow hover:bg-primary-hover">Lihat Live Response <ArrowUpRight size={14} /></Link>
             <button onClick={onDownload} className="flex items-center gap-2 rounded-lg border border-line bg-white/90 px-4 py-2.5 text-sm hover:bg-primary-light"><Download size={14} />Unduh Data Excel</button>
             <Link to="/data-analyst" className="rounded-lg border border-line bg-white/90 px-4 py-2.5 text-sm hover:bg-primary-light">Buka Data Analyst</Link>
           </div>
         </div>
-        <div className="justify-self-center"><div className="rounded-[2.8rem] shadow-[0_30px_70px_rgba(8,87,195,0.28)]"><Logo size={300} /></div></div>
+        <div className="justify-self-center"><Logo size={360} className="drop-shadow-[0_30px_40px_rgba(8,87,195,0.28)]" /></div>
       </section>
       <ErrorBox error={error} onRetry={refresh} />
       <p className="font-mono text-[11px] font-bold uppercase tracking-[0.25em] text-primary">Ringkasan cepat</p>

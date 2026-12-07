@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" role="img" aria-label="Monitoring ATM &amp; CRM">
+  <defs>
+    <linearGradient id="hd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9BE3FF"/><stop offset="1" stop-color="#1AA3FF"/></linearGradient>
+    <linearGradient id="bd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#D9E2FA"/></linearGradient>
+    <linearGradient id="sc" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF6A8"/><stop offset="0.5" stop-color="#FFD83A"/><stop offset="1" stop-color="#FFA500"/></linearGradient>
+    <linearGradient id="kp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7DD3FF"/><stop offset="1" stop-color="#1E9BFF"/></linearGradient>
+    <linearGradient id="sl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6CC3EE"/><stop offset="1" stop-color="#3A9BD6"/></linearGradient>
+  </defs>
+  <g stroke="#0B1F4F" stroke-width="5" stroke-linejoin="round">
+    <path d="M22 70a38 38 0 0 1 38-38h250a14 14 0 0 1 14 10l4 6h22a38 38 0 0 1 38 38v70a38 38 0 0 1-38 38H60a38 38 0 0 1-38-38z" fill="url(#hd)" transform="translate(0 6)"/>
+    <rect x="24" y="162" width="352" height="288" rx="26" fill="url(#bd)"/>
+    <rect x="80" y="178" width="240" height="256" rx="28" fill="#12234B"/>
+    <rect x="96" y="194" width="208" height="124" rx="12" fill="#4C9BDD" stroke="#7FC4F5" stroke-width="3"/>
+    <rect x="116" y="208" width="168" height="94" rx="12" fill="#0B1733"/>
+    <rect x="126" y="217" width="148" height="76" rx="5" fill="url(#sc)" stroke="none"/>
+    <rect x="96" y="328" width="208" height="92" rx="10" fill="url(#kp)" stroke="none"/>
+    <rect x="22" y="456" width="356" height="108" rx="26" fill="url(#sl)"/>
+    <rect x="46" y="488" width="308" height="50" rx="16" fill="#12234B"/>
+    <rect x="58" y="500" width="284" height="26" rx="2" fill="#F1F5FF" stroke="none"/>
+  </g>
+  <g fill="#0B1F4F">
+    <circle cx="48" cy="236" r="11"/><circle cx="48" cy="262" r="11"/><circle cx="48" cy="288" r="11"/><circle cx="48" cy="314" r="11"/>
+    <circle cx="352" cy="236" r="11"/><circle cx="352" cy="262" r="11"/><circle cx="352" cy="288" r="11"/><circle cx="352" cy="314" r="11"/>
+    <rect x="112" y="342" width="34" height="22" rx="11"/><rect x="154" y="342" width="34" height="22" rx="11"/><rect x="196" y="342" width="34" height="22" rx="11"/><rect x="238" y="342" width="50" height="22" rx="11"/>
+    <rect x="112" y="382" width="34" height="22" rx="11"/><rect x="154" y="382" width="34" height="22" rx="11"/><rect x="196" y="382" width="34" height="22" rx="11"/><rect x="238" y="382" width="50" height="22" rx="11"/>
+    <text x="200" y="124" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="82" letter-spacing="-2">ATM</text>
+  </g>
+</svg>
